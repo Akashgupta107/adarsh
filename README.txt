@@ -1,0 +1,1 @@
+Open index.html in a browser or use VS Code Live Server. Internet is needed for Google Fonts and Font Awesome. All assets are local. Motion effects respect reduced-motion preferences. Class X: 2020–2021. Confirm permission to publish contact details.
