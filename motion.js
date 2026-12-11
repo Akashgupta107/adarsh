@@ -1,7 +1,7 @@
 (()=>{
  const reduced=matchMedia('(prefers-reduced-motion: reduce)');
  const bar=document.querySelector('.scroll-progress');
- let pending=false;function progress(){const max=document.documentElement.scrollHeight-innerHeight;bar.style.transform=`scaleX(${max>0?Math.min(1,Math.max(0,scrollY/max)):0})`;pending=false;}
+ let pending=false;function progress(){const max=document.documentElement.scrollHeight-innerHeight;if(bar)bar.style.transform=`scaleX(${max>0?Math.min(1,Math.max(0,scrollY/max)):0})`;pending=false;}
  addEventListener('scroll',()=>{if(!pending){pending=true;requestAnimationFrame(progress)}},{passive:true});addEventListener('resize',progress);progress();
  if(reduced.matches)return;
  document.querySelectorAll('.hero-left > *').forEach((el,i)=>el.style.setProperty('--i',i));
