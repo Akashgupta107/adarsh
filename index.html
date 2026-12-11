@@ -1,5 +1,4 @@
 <!DOCTYPE html>
-
 <html lang="en">
 <head>
 <meta charset="utf-8"/>
@@ -29,7 +28,7 @@
 <section class="hero" id="home">
 <div class="hero-left">
 <div class="tag"><i class="fas fa-chart-line"></i> Aspiring Data Analyst</div>
-<h1>Hi, I'm <br/><span id="typed-name">Adarsh Kumar Shukla</span></h1>
+<h1 aria-label="Hi, I’m Adarsh"><span class="greeting">Hi, I'm</span> <span class="name-stage"><span class="name-reserve" aria-hidden="true">Adarsh</span><span id="typed-name" aria-hidden="true">Adarsh</span></span></h1>
 <h2>Turning data into meaningful insights.</h2>
 <p>BCA student at CSJMU, Kanpur, focused on data analysis, business intelligence and visualization. I work with Excel, SQL, Power BI, Tableau and Python to turn raw data into actionable insights.</p>
 <div class="socials"><a aria-label="LinkedIn" href="https://www.linkedin.com/in/adarsh-kumar-shukla-3577b8332"><i class="fab fa-linkedin-in"></i></a><a aria-label="GitHub" href="https://github.com/Adarshshukla8738"><i class="fab fa-github"></i></a><a aria-label="LeetCode" href="https://leetcode.com/u/Adarshkumarshukla_012"><i class="fas fa-code"></i></a><a aria-label="Email" href="mailto:divyanshshukla8477@gmail.com"><i class="fas fa-envelope"></i></a></div><div class="hero-actions"><a class="primary-action" href="#projects">Explore projects <i class="fas fa-arrow-right"></i></a><a class="secondary-action" href="assets/resume.pdf" rel="noopener" target="_blank">View resume</a></div>
@@ -110,7 +109,8 @@
 </section>
 <script>const nameSpan=document.getElementById('typed-name');
 const fullName=nameSpan.textContent;
-if(!matchMedia('(prefers-reduced-motion: reduce)').matches){let i=0;nameSpan.textContent='';nameSpan.classList.add('typing');function type(){nameSpan.textContent=fullName.slice(0,++i);if(i<fullName.length)setTimeout(type,85);else nameSpan.classList.remove('typing');}type();}
+const motionPreference=matchMedia('(prefers-reduced-motion: reduce)');
+if(!motionPreference.matches){let i=0, deleting=false;nameSpan.textContent='';nameSpan.classList.add('typing');function type(){if(motionPreference.matches){nameSpan.textContent=fullName;nameSpan.classList.remove('typing');return;}i+=deleting?-1:1;nameSpan.textContent=fullName.slice(0,i);if(i===fullName.length){deleting=true;setTimeout(type,3600);}else if(i===0){deleting=false;setTimeout(type,550);}else setTimeout(type,deleting?45:85);}setTimeout(type,350);}
 const menu=document.querySelector('.menu-btn'),panel=document.querySelector('.mobile-nav-panel'),overlay=document.querySelector('.overlay');
 function toggle(open){panel.classList.toggle('open',open);overlay.classList.toggle('active',open);menu.setAttribute('aria-expanded',String(open));}
 menu.addEventListener('click',()=>toggle(!panel.classList.contains('open')));overlay.addEventListener('click',()=>toggle(false));panel.querySelectorAll('a').forEach(a=>a.addEventListener('click',()=>toggle(false)));document.addEventListener('keydown',e=>{if(e.key==='Escape')toggle(false)});
